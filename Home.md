@@ -12,84 +12,91 @@ Step4: Modify the original simulated reads according to the read IDs and mutatio
 
 # Parameters in configure file
 ## 1. path to Samtools and Bowtie2  
-\# Samtools and Bowtie2 are two required tools of STEMSIM. You need to add them to the environment or provide the absolute path to them.   
-\# If they have been added to the environment, you do not need to change these two parameters.  
-\# Otherwise, you need to replace "samtools"/"bowtie2" with the absolute path to it.  
-> Samtools_path=samtools  
-> Bowtie2_path=bowtie2
+Samtools and Bowtie2 are two required tools of STEMSIM. You need to add them to the environment or provide the absolute path to them.   
+If they have been added to the environment, you do not need to change these two parameters.  
+Otherwise, you need to replace "samtools"/"bowtie2" with the absolute path to it.  
+
+```Samtools_path=samtools```  
+```Bowtie2_path=bowtie2```
 
 ## 2. number of longitudinal samples
-\# This parameter is the number of   
-\# Change the default value (4) to the number of  
-> N_longitudinal_samples=4  
+This parameter is the number of longitudinal samples for each subject in your data.   
+Change the default value (4) to the number of longitudinal samples for each subject in your data.  
+```N_longitudinal_samples=4```  
 
 ## 3. maximum number of threads for bowtie2  
-> threads=4  
+This parameter is the number of threads for alignment by bowtie2.   
+You can change the default value (4) to the number you want.  
+```threads=4```  
 
 ## 4. random seed
-> Random_seed=123456  
+```Random_seed=123456```  
 
 ## 5. Total number of short-term mutations
-> Total_mutations=100  
+You can change the default value (100) to the number of mutations that you want to generate for each genome.  
+But this parameter is conflict with the parameter6 (generate mutations proportional to the length of the genome).  
+```Total_mutations=100```  
 
 ## 6. Whether using mutation rate instead of a fixed total number of mutations (Must be False or True)
-\# If want to generate fixed number of mutation, set it to False;  
-\# If want to generate mutations according to the length of genome and mutation rate, set it to True  
+If want to generate a fixed number of mutations, set it to False;  
+If want to generate mutations according to the length of the genome and mutation rate, set it to True.  
+```Use_mutation_rate=False```  
 
-> Use_mutation_rate=False  
-
-## 7. Mutation rate across the genome, usually around 5e-5
-\# Only works when use_mutation_rate=True; this paramter is disabled by default  
-
-> Mutation_rate=5e-5  
+## 7. Mutation rate across the genome
+Only works when use_mutation_rate=True; this parameter is disabled by default.  
+```Mutation_rate=5e-5```  
 
 ## 8. Substitution model
-\# Reference Website: http://www.bioinf.man.ac.uk/resources/phase/manual/node65.html  
-\# rate of change from allele i (columns) to allele j (rows)  
-\# Substitution model: must choose from JC69, K80, HKY85, TN93, REV  
-\# JC69: The Jukes-Cantor model assumes equal base frequencies and equal mutation rates, therefore it does not have any free parameter.  
-\# K80: The Kimura model assumes equal base frequencies and accounts for the difference between transitions and transversions with one parameter (alpha_transition is set to 1, only modify alpha_transversion).  
-\# HKY85: The HKY85 model does not assume equal base frequencies and accounts for the difference between transitions and transversions with one parameter.  
-\# TN93: The TN93 model has four frequencies parameters. It accounts for the difference between transitions and transversions and differentiates the two kinds of transitions (purine-purine & pyrimidine-pyrimidine).  
-\# REV: The REV model is the most general model for nucleotide substitution subject to the time-reversibility constraint. It has four frequencies and five rate parameters.  
+Reference Website: http://www.bioinf.man.ac.uk/resources/phase/manual/node65.html  
+### Substitution model: must choose from JC69, K80, HKY85, TN93, REV  
+**JC69**: The Jukes-Cantor model assumes equal base frequencies and equal mutation rates, therefore it does not have any free parameter.  
+**K80**: The Kimura model assumes equal base frequencies and accounts for the difference between transitions and transversions with one parameter (alpha_transition is set to 1, only modify alpha_transversion).  
+**HKY85**: The HKY85 model does not assume equal base frequencies and accounts for the difference between transitions and transversions with one parameter.  
+**TN93**: The TN93 model has four frequency parameters. It accounts for the difference between transitions and transversions and differentiates the two kinds of transitions (purine-purine & pyrimidine-pyrimidine).  
+**REV**: The REV model is the most general model for nucleotide substitution subject to the time-reversibility constraint. It has four frequencies and five rate parameters.  
+You can change the default model (HKY85) to the model you want to apply.  
+```Substitution_model=HKY85```  
 
->  Substitution_model=HKY85  
+## 9. Model parameters (modify the parameters below enclosed in quotation mark "")
+```K80:alpha_transition=alpha4=1.0,alpha_transversion=alpha1=alpha2=alpha3="0.5"```  
+```HKY85:alpha_transition=alpha4=1.0,alpha_transversion=alpha1=alpha2=alpha3=alpha5="0.5"```  
+```TN93:alpha_A-G=alpha_G-A=1.0,alpha_transversion=alpha1=alpha2=alpha3=alpha5="0.5",alpha4="0.5"```  
+```REV:alpha1="0.5",alpha2="0.5",alpha3="0.5",alpha4="0.5",alpha5="0.5"```  
 
-## 9. Model paramters (modify the parameters below enclosed in quotation mark "")
+### Substitution_matrix_Q (for reference only, don't need to modify it)  
+Rate of change from allele i (columns) to allele j (rows)  
 
->  K80:alpha_transition=alpha4=1.0,alpha_transversion=alpha1=alpha2=alpha3="0.5"  
->  HKY85:alpha_transition=alpha4=1.0,alpha_transversion=alpha1=alpha2=alpha3=alpha5="0.5"  
->  TN93:alpha_A-G=alpha_G-A=1.0,alpha_transversion=alpha1=alpha2=alpha3=alpha5="0.5",alpha4="0.5"  
->  REV:alpha1="0.5",alpha2="0.5",alpha3="0.5",alpha4="0.5",alpha5="0.5"  
+  &emsp;&emsp;&emsp; A &emsp;&emsp;&emsp;&emsp; C &emsp;&emsp;&emsp;&emsp; G &emsp;&emsp;&emsp;&emsp; T  
+A &emsp;&emsp; - &emsp;&emsp;&emsp;&emsp; &alpha;1\*pC &emsp;&emsp; pG &emsp;&emsp;&emsp;&ensp; &alpha;2\*pT  
+C &emsp;&emsp; &alpha;1\*pA &emsp;&emsp; - &emsp;&emsp;&emsp;&emsp; &alpha;3\*pG &emsp;&emsp; &alpha;4\*pT  
+G &emsp;&emsp; pA &emsp;&emsp;&emsp;&nbsp; &alpha;3\*pC &emsp;&emsp; - &emsp;&emsp;&emsp;&emsp;&nbsp; &alpha;5\*pT  
+T &emsp;&emsp; &alpha;2\*pA &emsp;&emsp; &alpha;4\*pC &emsp;&emsp; &alpha;5\*pG &emsp;&emsp; -  
 
-Substitution_matrix_Q (for reference only, don't need to modify it)  
->        A$emsp;C $emsp;G               T  
->        A               -   $$\alpha_1$$\*pC   pG  $$alpha_2$$\*pT  
->   C	alpha1*pA	-		alpha3*pG	alpha4*pT  
-G	pA		$$alpha$$3*pC	-		alpha5*pT  
->   T	alpha2*pA	alpha4*pC	alpha5*pG	-  
-
- 
-## 10. Whether use manually fixed, default is False
-\# If set to True, will use the distribution generated from beta distribution  
-Use_manually_fixed_trajectory=False
+## 10. Whether use manually fixed longitudinal patterns of mutations, default is False
+If set to True, will use the distribution generated from the beta distribution  
+```Use_manually_fixed_trajectory=False```
 
 ## 11. Manually fixed longitudinal patterns of mutations
-\# pattern_name:proportion_in_all_patterns:longitudinal_proportions_of_mutations(separated by ",")  
-\# The second col is the proportion of that trajectory in all generated mutations  
+pattern_name:proportion_in_all_patterns:longitudinal_proportions_of_mutations(separated by ",")  
+The second col is the proportion of that trajectory in all generated mutations  
 Manually_fixed_trajectory
+```
 trajectory1	0.1	0,0.2,0.7,1  
 trajectory2	0.2	1,0.5,0.2,0  
 trajectory3	0.3	0.2,0.3,0.2,0.3  
 trajectory4	0.4	0.7,0.6,0.7,0.8  
-
-## 12. Generate longitudinal trajectory of mutations from beta distribution
-\# The parameters (alpha and beta) of beta distritution can be changed
-\# pattern_name:	proportion_in_all_patterns:	alpha:	beta:	increase (or decrease or random)
+```
+## 12. Generate longitudinal trajectory of mutations from the beta distribution
+![Beta_distribution_plot](https://user-images.githubusercontent.com/24690858/213282987-b8831682-08b2-4dc7-b71f-ee0b51786d71.png)
+The parameters (alpha and beta) of beta distribution can be changed
+pattern_name:	proportion_in_all_patterns:	alpha:	beta:	increase (or decrease or random)
 Trajectory_from_beta_distribution
+
+```
 trajectory1	0.1	0.5	0.5	random  
 trajectory2	0.2	0.5	1.0	increase  
 trajectory3	0.3	1.0	0.5	decrease  
-trajectory4	0.4	1.0	1.0	random  
+trajectory4	0.4	1.0	1.0	random
+```
 
 
