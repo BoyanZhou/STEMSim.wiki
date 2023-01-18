@@ -76,7 +76,7 @@ T &emsp;&emsp; &alpha;2\*pA &emsp;&emsp; &alpha;4\*pC &emsp;&emsp; &alpha;5\*pG 
 
 ## 10. Whether using manually fixed longitudinal patterns of mutations, the default is False
 If set to True, will use the manually fixed longitudinal patterns of mutations (parameter11).  
-By default, it uses the parameter12.
+By default, it uses the parameter12.  
 ```Use_manually_fixed_trajectory=False```
 
 ## 11. Manually fixed longitudinal patterns of mutations
@@ -84,7 +84,8 @@ The first column is the name of the mutation trajectory.
 The second column is the proportion of that trajectory in all generated mutations.  
 The third column is the longitudinal proportions of mutations(separated by ",").  
 For example (trajectory1), **0.1** means 10% of the total mutations are generated following trajectory1.  
-**0,0.2,0.7,1** means that the allele frequencies of the mutated base in four longitudinal samples are 0%, 20%, 70%, and 100% respectively.     
+**0,0.2,0.7,1** means that the allele frequencies of the mutated base in four longitudinal samples are 0%, 20%, 70%, and 100% respectively.    
+ 
 ### Manually_fixed_trajectory
 ```
 trajectory1	0.1	0,0.2,0.7,1  
@@ -94,10 +95,14 @@ trajectory4	0.4	0.7,0.6,0.7,0.8
 ```
 ## 12. Generate longitudinal trajectory of mutations from the beta distribution
 ![Beta_distribution_plot](https://user-images.githubusercontent.com/24690858/213282987-b8831682-08b2-4dc7-b71f-ee0b51786d71.png)
-The parameters (alpha and beta) of beta distribution can be changed
-pattern_name:	proportion_in_all_patterns:	alpha:	beta:	increase (or decrease or random)
-Trajectory_from_beta_distribution
+The first column is the name of the mutation trajectory.  
+The second column is the proportion of that trajectory in all generated mutations.  
+The third and fourth columns are the parameters (alpha and beta) of the beta distribution.  
+The fifth column is the pattern of allele frequency of the mutated base in longitudinal samples (must be **increase** or **decrease** or **random**). **increase** and **decrease** represent the increasing (positive selection) or decreasing (purifying selection) of the mutated base in longitudinal samples. But **random** means the frequencies are randomly assigned to longitudinal samples (neutral selection).  
+For example (trajectory1), **0.1** means 10% of the total mutations are generated following trajectory1.  
+**0.5** and **0.5** mean that the allele frequencies of the mutated base in four longitudinal samples are randomly selected from the beta distribution (alpha=0.5, beta=0.5). **random** means that this mutation is potentially under the neutral selection (neither positive nor purifying selection).  
 
+### Trajectory_from_beta_distribution  
 ```
 trajectory1	0.1	0.5	0.5	random  
 trajectory2	0.2	0.5	1.0	increase  
