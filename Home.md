@@ -43,6 +43,7 @@ If want to generate mutations according to the length of the genome and mutation
 ```Use_mutation_rate=False```  
 
 ## 7. Mutation rate across the genome
+The parameter will generate mutations proportional to the length of the genome.  
 Only works when use_mutation_rate=True; this parameter is disabled by default.  
 ```Mutation_rate=5e-5```  
 
@@ -57,14 +58,15 @@ Reference Website: http://www.bioinf.man.ac.uk/resources/phase/manual/node65.htm
 You can change the default model (HKY85) to the model you want to apply.  
 ```Substitution_model=HKY85```  
 
-## 9. Model parameters (modify the parameters below enclosed in quotation mark "")
+## 9. Model parameters 
+### modify the parameters below enclosed in quotation mark ""
 ```K80:alpha_transition=alpha4=1.0,alpha_transversion=alpha1=alpha2=alpha3="0.5"```  
 ```HKY85:alpha_transition=alpha4=1.0,alpha_transversion=alpha1=alpha2=alpha3=alpha5="0.5"```  
 ```TN93:alpha_A-G=alpha_G-A=1.0,alpha_transversion=alpha1=alpha2=alpha3=alpha5="0.5",alpha4="0.5"```  
 ```REV:alpha1="0.5",alpha2="0.5",alpha3="0.5",alpha4="0.5",alpha5="0.5"```  
 
 ### Substitution_matrix_Q (for reference only, don't need to modify it)  
-Rate of change from allele i (columns) to allele j (rows)  
+Rate of change from allele **_i_** (columns) to allele **_j_** (rows)  
 
   &emsp;&emsp;&emsp; A &emsp;&emsp;&emsp;&emsp; C &emsp;&emsp;&emsp;&emsp; G &emsp;&emsp;&emsp;&emsp; T  
 A &emsp;&emsp; - &emsp;&emsp;&emsp;&emsp; &alpha;1\*pC &emsp;&emsp; pG &emsp;&emsp;&emsp;&ensp; &alpha;2\*pT  
@@ -72,14 +74,18 @@ C &emsp;&emsp; &alpha;1\*pA &emsp;&emsp; - &emsp;&emsp;&emsp;&emsp; &alpha;3\*pG
 G &emsp;&emsp; pA &emsp;&emsp;&emsp;&nbsp; &alpha;3\*pC &emsp;&emsp; - &emsp;&emsp;&emsp;&emsp;&nbsp; &alpha;5\*pT  
 T &emsp;&emsp; &alpha;2\*pA &emsp;&emsp; &alpha;4\*pC &emsp;&emsp; &alpha;5\*pG &emsp;&emsp; -  
 
-## 10. Whether use manually fixed longitudinal patterns of mutations, default is False
-If set to True, will use the distribution generated from the beta distribution  
+## 10. Whether using manually fixed longitudinal patterns of mutations, the default is False
+If set to True, will use the manually fixed longitudinal patterns of mutations (parameter11).  
+By default, it uses the parameter12.
 ```Use_manually_fixed_trajectory=False```
 
 ## 11. Manually fixed longitudinal patterns of mutations
-pattern_name:proportion_in_all_patterns:longitudinal_proportions_of_mutations(separated by ",")  
-The second col is the proportion of that trajectory in all generated mutations  
-Manually_fixed_trajectory
+The first column is the name of the mutation trajectory.  
+The second column is the proportion of that trajectory in all generated mutations.  
+The third column is the longitudinal proportions of mutations(separated by ",").  
+For example (trajectory1), **0.1** means 10% of the total mutations are generated following trajectory1.  
+**0,0.2,0.7,1** means that the allele frequencies of the mutated base in four longitudinal samples are 0%, 20%, 70%, and 100% respectively.     
+### Manually_fixed_trajectory
 ```
 trajectory1	0.1	0,0.2,0.7,1  
 trajectory2	0.2	1,0.5,0.2,0  
