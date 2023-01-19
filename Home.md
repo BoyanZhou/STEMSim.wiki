@@ -3,8 +3,8 @@
 STEMSIM (short-term evolutionary mutations simulator) can generate mutations with various frequency distributions within strains in raw metagenomic sequencing data under a specified nucleotide substitution model. Thus, it provides command-line software to generate simulated datasets to assess methods for detecting short-term evolutionary mutations in metagenomic data.
 
 # Workflow of STEMSIM
+![image](https://user-images.githubusercontent.com/24690858/213354789-514b184a-2281-4ce1-a810-22a7188db902.png)
 
-![image](https://user-images.githubusercontent.com/24690858/213226924-e1422310-5fbb-44be-96e9-129adec737c5.png)  
 Step1: Simulate longitudinal samples (fastq) of microbial communities by CAMISIM (recommended) according to the given reference genomes (fasta).  
 Step2: Align the raw sequencing reads to the genomes where they were simulated from by Bowtie2 to obtain the alignment files (sam/bam).  
 Step3: Generate and record the locations of the mutations on reads according to the parameter setting.  
