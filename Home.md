@@ -38,8 +38,8 @@ But this parameter is conflict with the parameter6 (generate mutations proportio
 ```Total_mutations=100```  
 
 ## 6. Whether using mutation rate instead of a fixed total number of mutations (Must be False or True)
-If want to generate a fixed number of mutations, set it to False;  
-If want to generate mutations according to the length of the genome and mutation rate, set it to True.  
+If you want to generate a fixed number of mutations, set it to False;  
+If you want to generate mutations according to the length of the genome and mutation rate, set it to True.  
 ```Use_mutation_rate=False```  
 
 ## 7. Mutation rate across the genome
