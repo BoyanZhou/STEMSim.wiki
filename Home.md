@@ -16,36 +16,50 @@ Samtools and Bowtie2 are two required tools of STEMSIM. You need to add them to 
 If they have been added to the environment, you do not need to change these two parameters.  
 Otherwise, you need to replace "samtools"/"bowtie2" with the absolute path to it.  
 
-```Samtools_path=samtools```  
-```Bowtie2_path=bowtie2```
+```
+Samtools_path=samtools  
+Bowtie2_path=bowtie2
+```
 
 ## 2. number of longitudinal samples
 This parameter is the number of longitudinal samples for each subject in your data.   
 Change the default value (4) to the number of longitudinal samples for each subject in your data.  
-```N_longitudinal_samples=4```  
+```
+N_longitudinal_samples=4
+```  
 
 ## 3. maximum number of threads for bowtie2  
 This parameter is the number of threads for alignment by bowtie2.   
 You can change the default value (4) to the number you want.  
-```threads=4```  
+```
+threads=4
+```  
 
 ## 4. random seed
-```Random_seed=123456```  
+```
+Random_seed=123456
+```  
 
 ## 5. Total number of short-term mutations
 You can change the default value (100) to the number of mutations that you want to generate for each genome.  
 But this parameter is conflict with the parameter6 (generate mutations proportional to the length of the genome).  
-```Total_mutations=100```  
+```
+Total_mutations=100
+```  
 
 ## 6. Whether using mutation rate instead of a fixed total number of mutations (Must be False or True)
 If you want to generate a fixed number of mutations, set it to False;  
 If you want to generate mutations according to the length of the genome and mutation rate, set it to True.  
-```Use_mutation_rate=False```  
+```
+Use_mutation_rate=False
+```  
 
 ## 7. Mutation rate across the genome
 The parameter will generate mutations proportional to the length of the genome.  
 Only works when use_mutation_rate=True; this parameter is disabled by default.  
-```Mutation_rate=5e-5```  
+```
+Mutation_rate=5e-5
+```  
 
 ## 8. Substitution model
 Reference Website: http://www.bioinf.man.ac.uk/resources/phase/manual/node65.html  
@@ -56,14 +70,18 @@ Reference Website: http://www.bioinf.man.ac.uk/resources/phase/manual/node65.htm
 **TN93**: The TN93 model has four frequency parameters. It accounts for the difference between transitions and transversions and differentiates the two kinds of transitions (purine-purine & pyrimidine-pyrimidine).  
 **REV**: The REV model is the most general model for nucleotide substitution subject to the time-reversibility constraint. It has four frequencies and five rate parameters.  
 You can change the default model (HKY85) to the model you want to apply.  
-```Substitution_model=HKY85```  
+```
+Substitution_model=HKY85
+```  
 
 ## 9. Model parameters 
 ### modify the parameters below enclosed in quotation mark ""
-```K80:alpha_transition=alpha4=1.0,alpha_transversion=alpha1=alpha2=alpha3="0.5"```  
-```HKY85:alpha_transition=alpha4=1.0,alpha_transversion=alpha1=alpha2=alpha3=alpha5="0.5"```  
-```TN93:alpha_A-G=alpha_G-A=1.0,alpha_transversion=alpha1=alpha2=alpha3=alpha5="0.5",alpha4="0.5"```  
-```REV:alpha1="0.5",alpha2="0.5",alpha3="0.5",alpha4="0.5",alpha5="0.5"```  
+```
+K80:alpha_transition=alpha4=1.0,alpha_transversion=alpha1=alpha2=alpha3="0.5"  
+HKY85:alpha_transition=alpha4=1.0,alpha_transversion=alpha1=alpha2=alpha3=alpha5="0.5"  
+TN93:alpha_A-G=alpha_G-A=1.0,alpha_transversion=alpha1=alpha2=alpha3=alpha5="0.5",alpha4="0.5"  
+REV:alpha1="0.5",alpha2="0.5",alpha3="0.5",alpha4="0.5",alpha5="0.5"
+```  
 
 ### Substitution_matrix_Q (for reference only, don't need to modify it)  
 Rate of change from allele **_i_** (columns) to allele **_j_** (rows)  
@@ -77,7 +95,9 @@ T &emsp;&emsp; &alpha;2\*pA &emsp;&emsp; &alpha;4\*pC &emsp;&emsp; &alpha;5\*pG 
 ## 10. Whether using manually fixed longitudinal patterns of mutations, the default is False
 If set to True, will use the manually fixed longitudinal patterns of mutations (parameter11).  
 By default, it uses the parameter12.  
-```Use_manually_fixed_trajectory=False```
+```
+Use_manually_fixed_trajectory=False
+```
 
 ## 11. Manually fixed longitudinal patterns of mutations
 The 1st column is the name of the mutation trajectory.  
