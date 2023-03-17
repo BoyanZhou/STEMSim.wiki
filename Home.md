@@ -11,7 +11,7 @@ Step3: Generate and record the locations of the mutations on reads according to 
 Step4: Modify the original simulated reads according to the read IDs and mutation positions recorded in Step3. The final output are the simulated reads (fastq) with mutations and the information of mutations (e.g. position in the genome and base type).  
 
 # 2. Parameters in configure file
-## 1. path to Samtools and Bowtie2  
+## 2.1 path to Samtools and Bowtie2  
 Samtools and Bowtie2 are two required tools of STEMSIM. You need to add them to the environment or provide the absolute path to them.   
 If they have been added to the environment, you do not need to change these two parameters.  
 Otherwise, you need to replace "samtools"/"bowtie2" with the absolute path to it.  
@@ -21,47 +21,47 @@ Samtools_path=samtools
 Bowtie2_path=bowtie2
 ```
 
-## 2. number of longitudinal samples
+## 2.2 number of longitudinal samples
 This parameter is the number of longitudinal samples for each subject in your data.   
 Change the default value (4) to the number of longitudinal samples for each subject in your data.  
 ```
 N_longitudinal_samples=4
 ```  
 
-## 3. maximum number of threads for bowtie2  
+## 2.3 maximum number of threads for bowtie2  
 This parameter is the number of threads for alignment by bowtie2.   
 You can change the default value (4) to the number you want.  
 ```
 threads=4
 ```  
 
-## 4. random seed
+## 2.4 random seed
 ```
 Random_seed=123456
 ```  
 
-## 5. Total number of short-term mutations
+## 2.5 Total number of short-term mutations
 You can change the default value (100) to the number of mutations that you want to generate for each genome.  
 But this parameter is conflict with the parameter6 (generate mutations proportional to the length of the genome).  
 ```
 Total_mutations=100
 ```  
 
-## 6. Whether using mutation rate instead of a fixed total number of mutations (Must be False or True)
+## 2.6 Whether using mutation rate instead of a fixed total number of mutations (Must be False or True)
 If you want to generate a fixed number of mutations, set it to False;  
 If you want to generate mutations according to the length of the genome and mutation rate, set it to True.  
 ```
 Use_mutation_rate=False
 ```  
 
-## 7. Mutation rate across the genome
+## 2.7 Mutation rate across the genome
 The parameter will generate mutations proportional to the length of the genome.  
 Only works when use_mutation_rate=True; this parameter is disabled by default.  
 ```
 Mutation_rate=5e-5
 ```  
 
-## 8. Substitution model
+## 2.8 Substitution model
 Reference Website: http://www.bioinf.man.ac.uk/resources/phase/manual/node65.html  
 ### Substitution model: must choose from JC69, K80, HKY85, TN93, REV  
 **JC69**: The Jukes-Cantor model assumes equal base frequencies and equal mutation rates, therefore it does not have any free parameter.  
@@ -74,7 +74,7 @@ You can change the default model (HKY85) to the model you want to apply.
 Substitution_model=HKY85
 ```  
 
-## 9. Model parameters 
+## 2.9 Model parameters 
 ### modify the parameters below enclosed in quotation mark ""
 ```
 K80:alpha_transition=alpha4=1.0,alpha_transversion=alpha1=alpha2=alpha3="0.5"  
@@ -92,14 +92,14 @@ C &emsp;&emsp; &alpha;1\*pA &emsp;&emsp; - &emsp;&emsp;&emsp;&emsp; &alpha;3\*pG
 G &emsp;&emsp; pA &emsp;&emsp;&emsp;&nbsp; &alpha;3\*pC &emsp;&emsp; - &emsp;&emsp;&emsp;&emsp;&nbsp; &alpha;5\*pT  
 T &emsp;&emsp; &alpha;2\*pA &emsp;&emsp; &alpha;4\*pC &emsp;&emsp; &alpha;5\*pG &emsp;&emsp; -  
 
-## 10. Whether using manually fixed longitudinal patterns of mutations, the default is False
+## 2.10 Whether using manually fixed longitudinal patterns of mutations, the default is False
 If set to True, will use the manually fixed longitudinal patterns of mutations (parameter11).  
 By default, it uses the parameter12.  
 ```
 Use_manually_fixed_trajectory=False
 ```
 
-## 11. Manually fixed longitudinal patterns of mutations
+## 2.11 Manually fixed longitudinal patterns of mutations
 The 1st column is the name of the mutation trajectory.  
 The 2nd column is the proportion of that trajectory in all generated mutations.  
 The 3rd column is the longitudinal proportions of mutations(separated by ",").  
@@ -113,7 +113,7 @@ trajectory2	0.2	1,0.5,0.2,0
 trajectory3	0.3	0.2,0.3,0.2,0.3  
 trajectory4	0.4	0.7,0.6,0.7,0.8  
 ```
-## 12. Generate longitudinal trajectory of mutations from the beta distribution
+## 2.12 Generate longitudinal trajectory of mutations from the beta distribution
 ![Beta_distribution_plot](https://user-images.githubusercontent.com/24690858/213282987-b8831682-08b2-4dc7-b71f-ee0b51786d71.png)
 The 1st column is the name of the mutation trajectory.  
 The 2nd column is the proportion of that trajectory in all generated mutations.  
@@ -128,6 +128,110 @@ trajectory1	0.1	0.5	0.5	random
 trajectory2	0.2	0.5	1.0	increase  
 trajectory3	0.3	1.0	0.5	decrease  
 trajectory4	0.4	1.0	1.0	random
+```
+
+## 2.13 Whether generate short insertions (Must be False or True)
+If you want to generate short insertions, set it to True; otherwise set it to False
+```
+Generate_short_insertion=True
+```
+
+### 2.13.1 Total number of short-insertions
+```
+Short_insertion_number=10
+```
+
+### 2.13.2 Whether using mutation rate instead of a fixed total number of mutations (Must be False or True)
+If want to generate fixed number of short insertions, set it to False;
+If want to generate short insertions according to the length of genome and mutation rate, set it to True
+```
+Short_insertion_use_mutation_rate=False
+```
+
+### 2.13.3 Mutation rate across the genome, usually around 5e-6
+The parameter only works when Short_insertion_use_mutation_rate=True; this paramter is disabled by default
+```
+Short_insertion_mutation_rate=5e-6
+```
+
+### 2.13.4 Generate the length of short insertion from beta distribution
+The range of the length of short insertion is from 1 to 10 bp.  
+The beta distribution (0~1) is scaled to 0~10 to simulate the length of the short indel.  
+```
+# pattern_name:	alpha:	beta:
+Short_insertion_from_beta_distribution
+0.5	3
+```
+
+## 2.14 Whether generate short deletions (Must be False or True)
+If you want to generate short deletions, set it to True; otherwise set it to False
+```
+Generate_short_deletion=True
+```
+
+### 2.14.1 Total number of short-deletions
+```
+Short_deletion_number=10
+```
+
+### 2.14.2 Whether using mutation rate instead of a fixed total number of mutations (Must be False or True)
+If want to generate fixed number of short deletions, set it to False;
+If want to generate short deletions according to the length of genome and mutation rate, set it to True
+```
+Short_deletion_use_mutation_rate=False
+```
+
+### 2.14.3 Mutation rate across the genome, usually around 5e-6
+The parameter only works when Short_deletion_use_mutation_rate=True; this paramter is disabled by default
+```
+Short_deletion_mutation_rate=5e-6
+```
+
+### 2.14.4 Generate the length of short deletion from beta distribution
+The range of the length of short deletion is from 1 to 10 bp.
+The beta distribution (0~1) is scaled to 0~10 to simulate the length of the short indel. 
+```
+# pattern_name:	alpha:	beta:
+Short_deletion_from_beta_distribution
+0.5	3
+```
+
+### 2.15 Whether generate long insertions (Must be False or True)
+If you want to generate long insertions, set it to True; otherwise set it to False
+```
+Generate_long_insertion=True
+```
+
+### 2.15.1 Total number of long insertions
+```
+Long_insertion_number=3
+```
+
+### 2.15.2 Generate the length of long insertion from normal distribution
+By default, the mean length of long insertion is from 5000bp, standard deviation is 500bp
+```
+# pattern_name:	mean:	standard deviation:
+Long_insertion_from_normal_distribution
+5000	500
+```
+
+## 2.16 Whether generate long deletions (Must be False or True)
+If you want to generate long deletions, set it to True; otherwise set it to False
+```
+Generate_long_deletion=True
+```
+
+### 2.16.1 Total number of long deletions
+```
+Long_deletion_number=3
+```
+
+### 2.16.2 Generate the length of long deletion from normal distribution
+For example, by default, the mean length of long deletion is from 5000bp, standard deviation is 500bp
+```
+# pattern_name:	mean:	standard deviation:
+Long_deletion_from_normal_distribution
+5000	500
 ```
 
 # 3. Output of STEMSim
