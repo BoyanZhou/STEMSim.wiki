@@ -156,7 +156,7 @@ Short_insertion_mutation_rate=5e-6
 
 ### 2.13.4 Generate the length of short insertion from beta distribution
 The range of the length of short insertion is from 1 to 10 bp.  
-The beta distribution (0~1) is scaled to 0~10 to simulate the length of the short indel.  
+The beta distribution (0\~1) is scaled to 0\~10 to simulate the length of the short indel.  
 ```
 # pattern_name:	alpha:	beta:
 Short_insertion_from_beta_distribution
@@ -189,14 +189,14 @@ Short_deletion_mutation_rate=5e-6
 
 ### 2.14.4 Generate the length of short deletion from beta distribution
 The range of the length of short deletion is from 1 to 10 bp.
-The beta distribution (0~1) is scaled to 0~10 to simulate the length of the short indel. 
+The beta distribution (0\~1) is scaled to 0\~10 to simulate the length of the short indel. 
 ```
 # pattern_name:	alpha:	beta:
 Short_deletion_from_beta_distribution
 0.5	3
 ```
 
-### 2.15 Whether generate long insertions (Must be False or True)
+## 2.15 Whether generate long insertions (Must be False or True)
 If you want to generate long insertions, set it to True; otherwise set it to False
 ```
 Generate_long_insertion=True
