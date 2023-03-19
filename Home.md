@@ -287,3 +287,26 @@ NC_017218.1	220299	225577	long_deletion	0.07377899948547431,0.317540351928076,0.
 NC_017218.1	485396	490451	long_insertion	0.990786312276879,0.9736504563581914,0.37841933459703236
 NC_017218.1	821162	825616	long_deletion	0.07377899948547431,0.317540351928076,0.5067655469701166
 ```
+
+## 3.4 PopANI and conANI between pairwise longitudinal samples for each genome
+ConANI substitutions are called whenever the consensus base differs, and popANI substitutions are only called when there is no allelic overlap between samples (Olm, M. R., Crits-Christoph, A., Bouma-Gregson, K., Firek, B. A., Morowitz, M. J., & Banfield, J. F. (2021). inStrain profiles population microdiversity from metagenomic data and sensitively detects shared microbial strains. Nature Biotechnology, 39(6), 727-736.). They will be output in the  file like below:
+```
+Genome1.0_pairwise_ANI_between_longitudinal_samples.txt
+```
+There are two separate matrices for conANI and popANI. For each matrix, the element at i-th row and j-th col is the pairwise ANI between sample-i and sample-j.
+```
+conANI	Genome1.0_t0	Genome1.0_t1	Genome1.0_t2
+Genome1.0_t0	1.0	0.999958567671022	0.9998703569061009
+Genome1.0_t1	0.999958567671022	1.0	0.9999117892350791
+Genome1.0_t2	0.9998703569061009	0.9999117892350791	1.0
+
+popANI	Genome1.0_t0	Genome1.0_t1	Genome1.0_t2
+Genome1.0_t0	1.0	1.0	1.0
+Genome1.0_t1	1.0	1.0	1.0
+Genome1.0_t2	1.0	1.0	1.0
+```
+
+
+
+
+
