@@ -248,7 +248,13 @@ For results under "reads" model,
 ```
 subject1_Genome1_t0_mutated.fq.gz
 ```
-is the mutated reads from Genome1 at time point t0.
+is the mutated reads from Genome1 at time point to.
+
+Below are two examples of a single nucleotide variant and a short deletion:
+“G” to “A” substitution at pos-267372 in three longitudinal samples: the number of allele “G:A” in three samples is [19:1, 17:6, 6:15].
+![igv_snapshot_SNV](https://user-images.githubusercontent.com/24690858/227972257-2bce871d-bb23-4aa3-8065-38f7fbfcf973.png)
+“A” to “deletion” deletion at pos-358613 in three longitudinal samples: the number of allele “A:deletion” in three samples is [1:15, 1:18, 22:7].
+![igv_snapshot_deletion](https://user-images.githubusercontent.com/24690858/227972397-30540e5b-5312-4140-9567-85cb2446d15f.png)
 
 ## 3.2 Detail information of generated mutations (SNV and short InDel) is output in [The Variant Call Format (VCF)]
 ```
