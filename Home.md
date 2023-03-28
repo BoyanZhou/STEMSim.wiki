@@ -27,6 +27,34 @@ art_illumina -ss HS20 -i {genome1.0_fas} -p -l 100 -f 20 -m 200 -s 10 -o genome1
 art_illumina -ss HS20 -i {genome1.0_fas} -p -l 100 -f 20 -m 200 -s 10 -o genome1.0_ART_t1
 art_illumina -ss HS20 -i {genome1.0_fas} -p -l 100 -f 20 -m 200 -s 10 -o genome1.0_ART_t2
 ```
+### 1.1.2 Generate short-term evolutionary mutations
+Step2a (follow Step1a): Under this mode, STEMSIM takes the output directory of CAMISIM as the input directory and generates longitudinal mutations on the simulated raw sequencing data.   
+The genome_to_id.tsv file here should be the same as that used by CAMISIM: each line contains a genome_id and an absolute path of fasta separated by Tab (see example genome_to_id.tsv under the example_files folder)
+```
+python {PATH_stemsim}/stemsim.py -m camisim -f {PATH_to}/config.txt -s test_rep0 --input_from_camisim {OUTPUT_directory_of_CAMISIM} --genome_to_id {PATH_to}/genome_to_id.tsv -o {OUTPUT_directory_stemsim} -l stemsim_test1.log
+```
+Step2a optional parameters
+the absolute path of nonmutated_region_file_list.txt, in which each line stores the genome ID and its corresponding genomic-region file (the genome ID and genomic-region file are separated by Tab). Three formats (.gtf, .gff, and .bed) of genomic-region file are acceptable. For each genome listed, no mutation will be generated in the genomic regions listed in the genomic-region file;
+--nonmutated_list {PATH_to}/example_nonmutated_region_file_list.txt 
+
+Step2b: follow Step1b
+```
+python {PATH_stemsim}/stemsim.py -m reads -f STEMSIM_example_config.txt -s test_rep0 --input_reads genome1.0_ART_t0.fq:genome1.0_ART_t1.fq:genome1.0_ART_t2.fq -o {OUTPUT_directory_stemsim} --reference_genome {genome1.0_fas} --genome_id Genome.1.0 -l stemsim_test1.log
+```
+
+Step2b optional parameters
+the absolute of genomic-region file (.gtf or .gff or .bed), in which no mutation will be generated for this genome
+```
+--nonmutated_file example_nonmutated_region_in_Bifidobacterium_breve_12L.gtf 	
+```
+the absolute path of the directory of SnpEff, where SnpEff.jar is stored
+```
+-p {SnpEff_diretory}
+```
+absolute path of ID-matching table, in which each line contains a genome ID and its matching ID in snpEff database.
+```
+-a {PATH_matching_table}/genomeID_match_snpEff_ID.txt
+```
 
 # 2. Parameters in configure file
 ## 2.1 path to Samtools and Bowtie2  
