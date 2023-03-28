@@ -10,6 +10,24 @@ Step2: Align the raw sequencing reads to the genomes where they were simulated f
 Step3: Generate and record the locations of the mutations on reads according to the parameter setting.  
 Step4: Modify the original simulated reads according to the read IDs and mutation positions recorded in Step3. The final output are the simulated reads (fastq) with mutations and the information of mutations (e.g. position in the genome and base type).  
 
+## 1.1 Quick start
+Example files of the pipeline can be found under the "example_files" folder  
+### 1.1.1 Simulate raw reads by CAMISIM (Step1a) or by ART (Step1b)
+Step1a: if you want to simulate metagenomic data of complex microbial community by CAMISIM  
+Detailed instructions of CAMISIM can be found: https://github.com/CAMI-challenge/CAMISIM/wiki/User-manual#metagenome-simulation  
+```
+python metagenomesimulation.py {PATH}/CAMISIM_example_config.ini
+```
+
+Step1b: if you want to simulate longitudinal raw sequencing reads by ART  
+Detailed instructions can be found: https://github.com/CAMI-challenge/CAMISIM/wiki/User-manual#metagenome-simulation  
+Below is the example of simulating three longitudinal samples (t0, t1, t2) using the reference {genome1.0_fas}
+```
+art_illumina -ss HS20 -i {genome1.0_fas} -p -l 100 -f 20 -m 200 -s 10 -o genome1.0_ART_t0
+art_illumina -ss HS20 -i {genome1.0_fas} -p -l 100 -f 20 -m 200 -s 10 -o genome1.0_ART_t1
+art_illumina -ss HS20 -i {genome1.0_fas} -p -l 100 -f 20 -m 200 -s 10 -o genome1.0_ART_t2
+```
+
 # 2. Parameters in configure file
 ## 2.1 path to Samtools and Bowtie2  
 Samtools and Bowtie2 are two required tools of STEMSIM. You need to add them to the environment or provide the absolute path to them.   
