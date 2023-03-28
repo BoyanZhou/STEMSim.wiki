@@ -13,6 +13,28 @@ STEMSIM (short-term evolutionary mutations simulator) can generate mutations wit
 ## 1.1 Quick start
 Please refer to the **README.md** file for details on each option. Example files of the pipeline can be found under the **example_files** folder  
 
+### Requirements
+1.  Bowtie2 (tested with 0.16.0.1)  
+http://bowtie-bio.sourceforge.net/bowtie2/index.shtml
+2.  samtools (tested with 1.9)  
+http://www.htslib.org/doc/
+3.  CAMISIM (tested with 1.3, **optional**, generate input for "camisim" mode)  
+https://github.com/CAMI-challenge/CAMISIM
+4.  ART (tested with art/2016-06-05, **optional**, generate input for "reads" mode)  
+https://www.niehs.nih.gov/research/resources/software/biostatistics/art/index.cfm
+5.  SnpEff (tested with 5.1, **optional**, annotate the vcf output of true mutations)  
+http://pcingola.github.io/SnpEff/
+6.  This code was written and tested on python 3.6.5, and requires the following packages:
+    - numpy (tested with 1.19.5)
+    - pysam (tested with 0.16.0.1)
+    
+    **Note:** CAMISIM is only necessary for "camisim" mode. But we recommend using the output of CAMISIM as input.
+	      Because CAMISIM is a well-established pipeline for the simulation of microbial community.
+
+### Install
+1. Install the required software and packages
+2. Download all files of STEMSIM and deposit them under a directory.  
+
 ### 1.1.1 Simulate raw reads by CAMISIM (Step1a) or by ART (Step1b)
 Step1a: if you want to simulate metagenomic data of complex microbial community by CAMISIM  
 Detailed instructions of CAMISIM can be found: https://github.com/CAMI-challenge/CAMISIM/wiki/User-manual#metagenome-simulation  
