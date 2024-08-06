@@ -75,7 +75,7 @@ If users do not want to generate any mutations on some regions for this genome, 
 --nonmutated_file example_nonmutated_region_in_genome1.0.gtf 	
 ```
 
-### 1.1.3 Annotation of generated mutation by SnpEff
+### 1.1.3 Annotation of generated mutation by SnpEff (optional)
 The output of generated true mutations is in VCF format, which means it can be conveniently annotated by other tools. Here, we also implement an annotation tool in our pipeline, which needs to install SnpEff. After installing SnpEff under a target directory, users need to specify the following two parameters in Step2a or Step2b.  
 **SnpEff_diretory** is the absolute path of the directory of SnpEff, where **SnpEff.jar** is stored
 ```
